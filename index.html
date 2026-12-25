@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Roteiros &amp; Estilos — Kling AI (Somente Leitura)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar (Somente Leitura) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Guia Kling AI</h1>
+          <span>Consulta Pública • Somente Leitura</span>
+        </div>
+      </div>
+
+      <div class="sidebar-pane">
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="guideSearchInput" class="search-input" placeholder="Buscar no guia..." autocomplete="off" />
+        </div>
+
+        <div class="sidebar-section-label">
+          <span>Seções</span>
+          <span id="guideSectionCount" class="count-pill">0</span>
+        </div>
+
+        <div class="project-list" id="guideSectionList"></div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace (Somente Leitura) -->
+    <main class="main">
+      <div class="workspace-view">
+        <header class="topbar">
+          <div class="topbar-left">
+            <h2 id="sectionHeading" style="margin:0;font-size:19px;font-weight:700;">Guia</h2>
+            <span class="badge" style="color:var(--muted);">Somente leitura</span>
+          </div>
+          <div class="topbar-right">
+            <span id="updatedBadge" class="save-indicator">Consulta pública</span>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="card guide-top-bar">
+            <p id="guideSectionDesc" style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.5;"></p>
+            <div class="guide-toolbar-row">
+              <div class="search-wrap" style="max-width:280px;flex:1;">
+                <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="guideCardFilter" class="search-input" placeholder="Filtrar cartões nesta seção..." autocomplete="off" />
+              </div>
+              <div class="filter-pills" id="guideTagPills"></div>
+            </div>
+          </div>
+
+          <div id="guideCardsContainer" class="guide-grid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Read-Only Card Detail Modal -->
+  <div class="guide-modal-backdrop" id="guideCardModalBackdrop" aria-hidden="true">
+    <div class="guide-detail-modal" role="dialog" aria-modal="true" aria-labelledby="gcTitleText">
+      <div class="gc-header">
+        <div class="chips">
+          <button class="btn btn-xs" id="gcPrev" type="button">← Anterior</button>
+          <span class="badge" id="gcCounter">1 / 1</span>
+          <button class="btn btn-xs" id="gcNext" type="button">Próximo →</button>
+        </div>
+        <div class="chips">
+          <button class="btn btn-xs btn-accent-ghost" id="gcCopy" type="button">Copiar texto</button>
+          <button class="btn btn-xs" id="gcClose" type="button">Fechar</button>
+        </div>
+      </div>
+      <div class="gc-body">
+        <div class="gc-title-row">
+          <h3 id="gcTitleText" style="margin:0;font-size:20px;font-weight:700;flex:1;"></h3>
+          <span id="gcTagBadge" class="guide-tile-tag"></span>
+        </div>
+        <div id="gcMedia" class="guide-card-media" hidden></div>
+        <div id="gcContentText" style="white-space:pre-wrap;font-size:13.5px;line-height:1.68;color:var(--text);background:#0c0f16;border:1px solid var(--border);border-radius:10px;padding:16px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-topbar">
+      <div class="chips">
+        <span class="badge" id="lbCategory">Imagem</span>
+        <span class="lb-counter" id="lbCounter">1 / 1</span>
+      </div>
+      <div class="chips">
+        <button class="btn btn-sm" id="lbClose" type="button">Fechar (Esc)</button>
+      </div>
+    </div>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" title="Anterior">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <img id="lightboxImg" alt="Visualização" />
+    <button class="lb-nav lb-next" id="lbNext" type="button" title="Próximo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+    <div class="lightbox-caption" id="lbCaption"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const data = window.GUIA_PUBLICO || { updatedAt: '', sections: [] };
+      const sections = (data.sections || []).slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      let activeSecId = sections[0]?.id || null;
+      let activeCardId = null;
+      let secSearch = '';
+      let cardSearch = '';
+      let tagFilter = 'Todos';
+      let carouselTimers = [];
+      let lbList = [];
+      let lbIdx = 0;
+
+      if (data.updatedAt) {
+        document.getElementById('updatedBadge').textContent = 'Atualizado: ' + data.updatedAt;
+      }
+
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const escAttr = (s) => esc(s).replace(/"/g, '&quot;');
+
+      let toastTimer = null;
+      function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_) {}
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function getSec() { return sections.find((s) => s.id === activeSecId) || null; }
+
+      function getFilteredCards(sec) {
+        const q = cardSearch.trim().toLowerCase();
+        return (sec?.cards || []).filter((c) => {
+          const okTag = tagFilter === 'Todos' || (c.tag || '').trim() === tagFilter;
+          const okQ = !q || `${c.title} ${c.tag} ${c.content}`.toLowerCase().includes(q);
+          return okTag && okQ;
+        });
+      }
+
+      function clearCarousels() {
+        carouselTimers.forEach((id) => clearInterval(id));
+        carouselTimers = [];
+      }
+
+      function renderSidebar() {
+        const list = document.getElementById('guideSectionList');
+        const q = secSearch.trim().toLowerCase();
+        const filtered = sections.filter((s) => {
+          if (!q) return true;
+          const txt = (s.cards || []).map((c) => `${c.title} ${c.tag} ${c.content}`).join(' ');
+          return `${s.title} ${s.description} ${txt}`.toLowerCase().includes(q);
+        });
+        document.getElementById('guideSectionCount').textContent = filtered.length;
+        list.innerHTML = '';
+        filtered.forEach((s) => {
+          const el = document.createElement('div');
+          el.className = 'guide-section-item' + (s.id === activeSecId ? ' active' : '');
+          const n = (s.cards || []).length;
+          el.innerHTML = `
+            <div class="guide-sec-icon">${esc((s.title || 'G').slice(0, 1).toUpperCase())}</div>
+            <div class="proj-info">
+              <div class="proj-title">${esc(s.title)}</div>
+              <div class="proj-meta">${n} cart${n === 1 ? 'ão' : 'ões'}</div>
+            </div>`;
+          el.onclick = () => {
+            activeSecId = s.id;
+            tagFilter = 'Todos';
+            cardSearch = '';
+            document.getElementById('guideCardFilter').value = '';
+            closeCardModal();
+            renderSidebar();
+            renderSection();
+          };
+          list.appendChild(el);
+        });
+      }
+
+      function renderTags(sec) {
+        const wrap = document.getElementById('guideTagPills');
+        wrap.innerHTML = '';
+        const cards = sec.cards || [];
+        const tags = ['Todos', ...Array.from(new Set(cards.map((c) => (c.tag || '').trim()).filter(Boolean)))];
+        if (!tags.includes(tagFilter)) tagFilter = 'Todos';
+        tags.forEach((tag) => {
+          const count = tag === 'Todos' ? cards.length : cards.filter((c) => (c.tag || '').trim() === tag).length;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pill' + (tagFilter === tag ? ' active' : '');
+          b.innerHTML = `<span>${esc(tag)}</span><span class="pill-num">${count}</span>`;
+          b.onclick = () => { tagFilter = tag; renderCards(sec); };
+          wrap.appendChild(b);
+        });
+      }
+
+      function renderCards(sec) {
+        clearCarousels();
+        renderTags(sec);
+        const grid = document.getElementById('guideCardsContainer');
+        grid.innerHTML = '';
+        const filtered = getFilteredCards(sec);
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="empty" style="grid-column:1/-1;">Nenhum cartão encontrado.</div>';
+          return;
+        }
+        filtered.forEach((c) => {
+          const realIdx = sec.cards.findIndex((x) => x.id === c.id);
+          const imgs = Array.isArray(c.images) ? c.images : [];
+          const multi = imgs.length > 1;
+          const cover = imgs.length
+            ? `<div class="guide-tile-cover">
+                 <div class="guide-carousel-track" data-track="${c.id}">
+                   ${imgs.map((im) => `<div class="guide-carousel-slide"><img src="${escAttr(im.dataUrl)}" alt="${escAttr(im.caption || c.title)}" loading="lazy" /></div>`).join('')}
+                 </div>
+                 ${multi ? `
+                   <button type="button" class="guide-carousel-btn guide-carousel-prev" data-cprev="${c.id}" aria-label="Anterior">‹</button>
+                   <button type="button" class="guide-carousel-btn guide-carousel-next" data-cnext="${c.id}" aria-label="Próxima">›</button>
+                   <span class="guide-tile-multi" data-ccount="${c.id}">1 / ${imgs.length}</span>` : ''}
+               </div>` : '';
+          const excerpt = (c.content || '').replace(/\s+/g, ' ').trim();
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'guide-tile';
+          tile.innerHTML = `${cover}
+            <div class="guide-tile-body">
+              <div class="guide-tile-top">
+                <span class="guide-tile-tag">${esc(c.tag || 'Geral')}</span>
+                <span class="guide-tile-idx">#${realIdx + 1}</span>
+              </div>
+              <h3 class="guide-tile-title">${esc(c.title)}</h3>
+              <p class="guide-tile-excerpt">${esc(excerpt)}</p>
+            </div>`;
+          tile.onclick = () => openCardModal(c.id);
+          grid.appendChild(tile);
+
+          if (multi) {
+            let idx = 0;
+            let paused = false;
+            const track = tile.querySelector(`[data-track="${c.id}"]`);
+            const badge = tile.querySelector(`[data-ccount="${c.id}"]`);
+            const goTo = (n) => {
+              idx = (n + imgs.length) % imgs.length;
+              if (track) track.style.transform = `translateX(-${idx * 100}%)`;
+              if (badge) badge.textContent = `${idx + 1} / ${imgs.length}`;
+            };
+            tile.querySelector(`[data-cprev="${c.id}"]`).onclick = (e) => { e.stopPropagation(); goTo(idx - 1); };
+            tile.querySelector(`[data-cnext="${c.id}"]`).onclick = (e) => { e.stopPropagation(); goTo(idx + 1); };
+            tile.addEventListener('mouseenter', () => { paused = true; });
+            tile.addEventListener('mouseleave', () => { paused = false; });
+            const tid = setInterval(() => {
+              if (paused) return;
+              if (document.getElementById('guideCardModalBackdrop').classList.contains('open')) return;
+              if (document.getElementById('lightbox').classList.contains('open')) return;
+              goTo(idx + 1);
+            }, 5000);
+            carouselTimers.push(tid);
+          }
+        });
+      }
+
+      function renderSection() {
+        const sec = getSec();
+        if (!sec) return;
+        document.getElementById('sectionHeading').textContent = sec.title || 'Guia';
+        document.getElementById('guideSectionDesc').textContent = sec.description || '';
+        renderCards(sec);
+      }
+
+      function openCardModal(cardId) {
+        activeCardId = cardId;
+        renderCardModal();
+        document.getElementById('guideCardModalBackdrop').classList.add('open');
+      }
+
+      function closeCardModal() {
+        activeCardId = null;
+        document.getElementById('guideCardModalBackdrop').classList.remove('open');
+      }
+
+      function renderCardModal() {
+        const sec = getSec();
+        if (!sec || !activeCardId) return;
+        const card = sec.cards.find((c) => c.id === activeCardId);
+        if (!card) return closeCardModal();
+        const filtered = getFilteredCards(sec);
+        const list = filtered.some((c) => c.id === card.id) ? filtered : sec.cards;
+        const pos = list.findIndex((c) => c.id === card.id);
+        document.getElementById('gcCounter').textContent = `${pos + 1} / ${list.length}`;
+        document.getElementById('gcTitleText').textContent = card.title || '';
+        document.getElementById('gcTagBadge').textContent = card.tag || 'Geral';
+        document.getElementById('gcContentText').textContent = card.content || '';
+        const media = document.getElementById('gcMedia');
+        media.innerHTML = '';
+        if (card.images && card.images.length) {
+          media.hidden = false;
+          card.images.forEach((im, i) => {
+            const tile = document.createElement('div');
+            tile.className = 'guide-media-tile';
+            tile.innerHTML = `
+              <div class="guide-media-thumb">
+                <img src="${escAttr(im.dataUrl)}" alt="${escAttr(im.caption || im.name)}" />
+                <span class="guide-media-zoom">Ampliar</span>
+              </div>
+              ${im.caption ? `<div class="guide-media-caption">${esc(im.caption)}</div>` : ''}`;
+            tile.onclick = () => openLb(card.images, i);
+            media.appendChild(tile);
+          });
+        } else {
+          media.hidden = true;
+        }
+      }
+
+      function stepCard(delta) {
+        const sec = getSec();
+        if (!sec || !activeCardId) return;
+        const filtered = getFilteredCards(sec);
+        const list = filtered.some((c) => c.id === activeCardId) ? filtered : sec.cards;
+        if (list.length <= 1) return;
+        const i = list.findIndex((c) => c.id === activeCardId);
+        activeCardId = list[(i + delta + list.length) % list.length].id;
+        renderCardModal();
+      }
+
+      function openLb(list, idx) {
+        lbList = list;
+        lbIdx = idx;
+        updateLb();
+        document.getElementById('lightbox').classList.add('open');
+      }
+      function updateLb() {
+        const im = lbList[lbIdx];
+        if (!im) return;
+        document.getElementById('lightboxImg').src = im.dataUrl;
+        document.getElementById('lbCategory').textContent = im.category || 'Imagem';
+        document.getElementById('lbCounter').textContent = `${lbIdx + 1} / ${lbList.length}`;
+        document.getElementById('lbCaption').textContent = im.caption || im.name || '';
+      }
+      function closeLb() { document.getElementById('lightbox').classList.remove('open'); }
+      function stepLb(d) { if (!lbList.length) return; lbIdx = (lbIdx + d + lbList.length) % lbList.length; updateLb(); }
+
+      document.getElementById('guideSearchInput').oninput = (e) => { secSearch = e.target.value; renderSidebar(); };
+      document.getElementById('guideCardFilter').oninput = (e) => { cardSearch = e.target.value; const s = getSec(); if (s) renderCards(s); };
+      document.getElementById('gcClose').onclick = closeCardModal;
+      document.getElementById('gcPrev').onclick = () => stepCard(-1);
+      document.getElementById('gcNext').onclick = () => stepCard(1);
+      document.getElementById('gcCopy').onclick = async () => {
+        const ok = await copyText(document.getElementById('gcContentText').textContent);
+        if (ok) toast('Texto copiado!');
+      };
+      document.getElementById('guideCardModalBackdrop').onclick = (e) => { if (e.target.id === 'guideCardModalBackdrop') closeCardModal(); };
+      document.getElementById('lbClose').onclick = closeLb;
+      document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); stepLb(-1); };
+      document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); stepLb(1); };
+      document.getElementById('lightbox').onclick = (e) => { if (e.target.id === 'lightbox') closeLb(); };
+      document.addEventListener('keydown', (e) => {
+        if (document.getElementById('lightbox').classList.contains('open')) {
+          if (e.key === 'Escape') closeLb();
+          else if (e.key === 'ArrowLeft') stepLb(-1);
+          else if (e.key === 'ArrowRight') stepLb(1);
+        } else if (e.key === 'Escape') {
+          closeCardModal();
+        }
+      });
+
+      renderSidebar();
+      renderSection();
+    })();
+  </script>
+</body>
+</html>
