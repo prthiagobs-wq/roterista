@@ -546,6 +546,7 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--a
 }
 .guide-tile-cover {
   position: relative;
+  isolation: isolate;
   aspect-ratio: 16 / 9;
   background: #07080c;
   overflow: hidden;
@@ -759,6 +760,158 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--a
   color: var(--text);
   resize: vertical;
   padding: 14px !important;
+}
+
+/* Modern Rich Text Editor inside Guide Card Modal */
+.gc-editor-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.gc-editor-label-row label { margin: 0; }
+.gc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  flex-wrap: wrap;
+}
+.gc-tb-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-family: inherit;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.gc-tb-btn:hover {
+  background: var(--panel-3);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.gc-tb-select {
+  background: #0c0f16;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.gc-tb-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-strong);
+  margin: 0 2px;
+}
+.gc-rich-editor {
+  width: 100%;
+  min-height: 250px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #0c0f16;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.68;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.gc-rich-editor:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.gc-rich-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--dim);
+  pointer-events: none;
+}
+.gc-rich-editor h4 {
+  margin: 12px 0 6px;
+  font-size: 15.5px;
+  color: #fff;
+}
+.gc-rich-editor ul,
+.gc-rich-editor ol {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+.gc-rich-editor code,
+.gc-rich-editor pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 6px;
+  color: #fda4af;
+}
+.gc-rich-editor pre {
+  display: block;
+  padding: 10px 12px;
+  margin: 8px 0;
+  white-space: pre-wrap;
+}
+
+/* Modo Caderno — ruled paper with text aligned to the lines */
+.gc-rich-editor.notebook-mode {
+  background-color: #ffffff;
+  color: #1e293b;
+  border-color: #cbd5e1;
+  font-size: 15px;
+  line-height: 32px;
+  padding: 8px 20px 32px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    #b8d4f2 31px,
+    #b8d4f2 32px
+  );
+  background-position: 0 8px;
+  background-size: 100% 32px;
+  background-attachment: local;
+  box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+.gc-rich-editor.notebook-mode:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.28);
+}
+.gc-rich-editor.notebook-mode::before { color: #94a3b8; }
+.gc-rich-editor.notebook-mode p,
+.gc-rich-editor.notebook-mode div,
+.gc-rich-editor.notebook-mode li {
+  margin: 0;
+  line-height: 32px;
+}
+.gc-rich-editor.notebook-mode h4 {
+  margin: 0;
+  line-height: 32px;
+  color: #0f172a;
+}
+.gc-rich-editor.notebook-mode code,
+.gc-rich-editor.notebook-mode pre {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #be123c;
+  line-height: 26px;
+}
+.btn-notebook-active {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: #7dd3fc !important;
+  font-weight: 700 !important;
 }
 
 /* Guide Media Examples (Estilos de Câmera & FOV) */
