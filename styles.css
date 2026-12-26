@@ -27,6 +27,82 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
+/* Full-App Light Mode (Modo Branco) */
+html.theme-light {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --panel-2: #f8fafc;
+  --panel-3: #e2e8f0;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text: #0f172a;
+  --muted: #334155;
+  --dim: #475569;
+  --accent: #e11d48;
+  --accent-hover: #be123c;
+  --accent-soft: rgba(225, 29, 72, 0.1);
+}
+html.theme-light body {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+html.theme-light .sidebar,
+html.theme-light .topbar {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+html.theme-light .mode-switch,
+html.theme-light .prompt-area,
+html.theme-light .gc-rich-editor,
+html.theme-light .gc-tb-select {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+html.theme-light .btn,
+html.theme-light .pill,
+html.theme-light .mode-btn,
+html.theme-light .tab,
+html.theme-light .gc-tb-btn {
+  border: 1px solid #94a3b8;
+  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+html.theme-light .btn:hover,
+html.theme-light .pill:hover,
+html.theme-light .gc-tb-btn:hover {
+  background: #e2e8f0;
+  border-color: #64748b;
+}
+html.theme-light .btn-primary {
+  border-color: #9f1239;
+  box-shadow: 0 2px 0 #881337, 0 3px 8px rgba(225, 29, 72, 0.25);
+}
+html.theme-light .btn-danger {
+  color: #b91c1c;
+  border-color: #dc2626;
+}
+html.theme-light .btn-accent-ghost {
+  color: #be123c;
+  border-color: #e11d48;
+}
+html.theme-light .guide-tile {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+html.theme-light .guide-tile-tag,
+html.theme-light .guide-tag-input {
+  color: #be123c !important;
+}
+html.theme-light .gc-header {
+  background: #f8fafc;
+}
+html.theme-light .guide-detail-modal,
+html.theme-light .modal {
+  background: #ffffff;
+  border-color: #94a3b8;
+}
+
 html, body {
   height: 100%;
   margin: 0;
@@ -537,12 +613,14 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--a
   display: flex;
   flex-direction: column;
   text-align: left;
-  transition: border-color 0.16s, transform 0.14s, box-shadow 0.16s;
+  position: relative;
+  transition: border-color 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
 }
 .guide-tile:hover {
-  border-color: rgba(244, 63, 94, 0.5);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  border-color: rgba(244, 63, 94, 0.65);
+  transform: scale(1.06);
+  z-index: 10;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
 }
 .guide-tile-cover {
   position: relative;

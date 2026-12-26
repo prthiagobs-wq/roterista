@@ -32,11 +32,15 @@
         </div>
 
         <div class="sidebar-section-label">
-          <span>Seções</span>
+          <span>Guia</span>
           <span id="guideSectionCount" class="count-pill">0</span>
         </div>
 
         <div class="project-list" id="guideSectionList"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-sm" id="btnThemeToggle" type="button" style="grid-column:1/-1;">☀ Modo Claro</button>
       </div>
     </aside>
 
@@ -84,6 +88,7 @@
           <button class="btn btn-xs" id="gcNext" type="button">Próximo →</button>
         </div>
         <div class="chips">
+          <button class="btn btn-xs" id="gcNotebookToggle" type="button" title="Alternar entre Modo Escuro e Modo Caderno">Modo Caderno</button>
           <button class="btn btn-xs btn-accent-ghost" id="gcCopy" type="button">Copiar texto</button>
           <button class="btn btn-xs" id="gcClose" type="button">Fechar</button>
         </div>
@@ -94,7 +99,7 @@
           <span id="gcTagBadge" class="guide-tile-tag"></span>
         </div>
         <div id="gcMedia" class="guide-card-media" hidden></div>
-        <div id="gcContentText" style="white-space:pre-wrap;font-size:13.5px;line-height:1.68;color:var(--text);background:#0c0f16;border:1px solid var(--border);border-radius:10px;padding:16px;"></div>
+        <div id="gcContentText" class="gc-rich-editor" style="white-space:pre-wrap;min-height:180px;"></div>
       </div>
     </div>
   </div>
@@ -334,7 +339,12 @@
         document.getElementById('gcCounter').textContent = `${pos + 1} / ${list.length}`;
         document.getElementById('gcTitleText').textContent = card.title || '';
         document.getElementById('gcTagBadge').textContent = card.tag || 'Geral';
-        document.getElementById('gcContentText').textContent = card.content || '';
+        const contentEl = document.getElementById('gcContentText');
+        if (card.contentHtml && card.contentHtml.trim()) {
+          contentEl.innerHTML = card.contentHtml;
+        } else {
+          contentEl.textContent = card.content || '';
+        }
         const media = document.getElementById('gcMedia');
         media.innerHTML = '';
         if (card.images && card.images.length) {
@@ -384,13 +394,39 @@
       function closeLb() { document.getElementById('lightbox').classList.remove('open'); }
       function stepLb(d) { if (!lbList.length) return; lbIdx = (lbIdx + d + lbList.length) % lbList.length; updateLb(); }
 
+      // Light / Dark Mode
+      const themeBtn = document.getElementById('btnThemeToggle');
+      const applyTheme = (isLight) => {
+        document.documentElement.classList.toggle('theme-light', isLight);
+        if (themeBtn) themeBtn.textContent = isLight ? '🌙 Modo Escuro' : '☀ Modo Claro';
+        try { localStorage.setItem('kling_pub_theme', isLight ? 'light' : 'dark'); } catch (_) {}
+      };
+      let savedLight = false;
+      try { savedLight = localStorage.getItem('kling_pub_theme') === 'light'; } catch (_) {}
+      applyTheme(savedLight);
+      themeBtn.onclick = () => applyTheme(!document.documentElement.classList.contains('theme-light'));
+
+      // Notebook mode inside card modal (read-only)
+      const nbBtn = document.getElementById('gcNotebookToggle');
+      const gcBox = document.getElementById('gcContentText');
+      const applyNb = (on) => {
+        gcBox.classList.toggle('notebook-mode', on);
+        nbBtn.classList.toggle('btn-notebook-active', on);
+        nbBtn.textContent = on ? 'Modo Escuro' : 'Modo Caderno';
+        try { localStorage.setItem('kling_pub_nb', on ? '1' : '0'); } catch (_) {}
+      };
+      let savedNb = false;
+      try { savedNb = localStorage.getItem('kling_pub_nb') === '1'; } catch (_) {}
+      applyNb(savedNb);
+      nbBtn.onclick = () => applyNb(!gcBox.classList.contains('notebook-mode'));
+
       document.getElementById('guideSearchInput').oninput = (e) => { secSearch = e.target.value; renderSidebar(); };
       document.getElementById('guideCardFilter').oninput = (e) => { cardSearch = e.target.value; const s = getSec(); if (s) renderCards(s); };
       document.getElementById('gcClose').onclick = closeCardModal;
       document.getElementById('gcPrev').onclick = () => stepCard(-1);
       document.getElementById('gcNext').onclick = () => stepCard(1);
       document.getElementById('gcCopy').onclick = async () => {
-        const ok = await copyText(document.getElementById('gcContentText').textContent);
+        const ok = await copyText(document.getElementById('gcContentText').innerText || '');
         if (ok) toast('Texto copiado!');
       };
       document.getElementById('guideCardModalBackdrop').onclick = (e) => { if (e.target.id === 'guideCardModalBackdrop') closeCardModal(); };
