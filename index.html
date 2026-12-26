@@ -3,78 +3,163 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guia de Roteiros &amp; Estilos — Kling AI (Somente Leitura)</title>
+  <title>Guia Roteirista Kling — Consulta Pública</title>
+  <link rel="stylesheet" href="font.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app">
-    <!-- Sidebar (Somente Leitura) -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-badge" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+  <div class="shell" id="appShell">
+    <!-- Slim Left Navigation Rail (Read-Only Public Version) -->
+    <nav class="rail" aria-label="Navegação principal">
+      <div class="rail-top">
+        <button type="button" class="rail-brand" id="railLogo" title="Guia Roteirista Kling — Consulta Pública" aria-label="Início do Guia">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="8" y1="4" x2="10" y2="9"></line>
+            <line x1="14" y1="4" x2="16" y2="9"></line>
           </svg>
-        </div>
-        <div class="brand-text">
-          <h1>Guia Kling AI</h1>
-          <span>Consulta Pública • Somente Leitura</span>
+        </button>
+
+        <div class="rail-group">
+          <button type="button" class="rail-btn" id="navGuide" aria-current="page" title="Guia Visual e Estilos">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span class="rail-label">Guia</span>
+          </button>
+
+          <button type="button" class="rail-btn" id="navGallery" title="Galeria de Personagens e Cenários">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span class="rail-label">Galeria</span>
+          </button>
         </div>
       </div>
 
-      <div class="sidebar-pane">
-        <div class="search-wrap">
-          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="rail-bottom">
+        <button type="button" class="rail-btn rail-icon-only" id="railCmdBtn" title="Buscar no guia (Ctrl+K)" aria-label="Buscar no guia">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="guideSearchInput" class="search-input" placeholder="Buscar no guia..." autocomplete="off" />
-        </div>
+        </button>
 
-        <div class="sidebar-section-label">
-          <span>Guia</span>
-          <span id="guideSectionCount" class="count-pill">0</span>
-        </div>
-
-        <div class="project-list" id="guideSectionList"></div>
+        <button type="button" class="rail-btn rail-icon-only" id="btnThemeToggle" title="Alternar Modo Claro / Escuro" aria-label="Alternar Modo Claro ou Escuro">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
       </div>
+    </nav>
 
-      <div class="sidebar-footer">
-        <button class="btn btn-sm" id="btnThemeToggle" type="button" style="grid-column:1/-1;">☀ Modo Claro</button>
+    <!-- Directory Side Index (Read-Only Sections List) -->
+    <aside class="context-panel" id="contextPanel" aria-label="Seções do guia">
+      <div class="context-pane">
+        <div class="ctx-header">
+          <div>
+            <h2 class="ts-title">Seções do guia</h2>
+            <span class="ctx-count" id="guideSectionCount">0 seções</span>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="guideSearchInput" class="search-input" placeholder="Filtrar seções e cartões..." autocomplete="off" aria-label="Filtrar no guia" />
+        </div>
+
+        <div class="ctx-list" id="guideSectionList" role="list"></div>
+
+        <div class="credits-mini">
+          <div class="credits-mini-top">
+            <span>Consulta pública</span>
+          </div>
+          <div class="ctx-meta" id="updatedBadge">Somente leitura</div>
+        </div>
       </div>
     </aside>
 
-    <!-- Main Workspace (Somente Leitura) -->
-    <main class="main">
-      <div class="workspace-view">
-        <header class="topbar">
-          <div class="topbar-left">
-            <h2 id="sectionHeading" style="margin:0;font-size:19px;font-weight:700;">Guia</h2>
-            <span class="badge" style="color:var(--muted);">Somente leitura</span>
+    <!-- Main Stage (Strictly Read-Only) -->
+    <main class="stage">
+      <header class="studio-bar" id="studioBar">
+        <div class="studio-bar-left">
+          <button type="button" class="btn btn-sm" id="btnToggleDrawer" title="Mostrar ou ocultar lista lateral" aria-expanded="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+            <span class="drawer-btn-text">Lista</span>
+          </button>
+          <span class="studio-crumb" id="studioCrumb">Guia</span>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <h1 class="ts-title" id="sectionHeading" style="margin:0;font-size:clamp(1.05rem,0.96rem + 0.4vw,1.35rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Estilos de Anime</h1>
+          <div class="ai-engine-switch" id="animeEngineSwitch" role="group" aria-label="Separar estilos por IA" hidden>
+            <button type="button" class="ai-engine-btn" id="btnEngineFlow" data-engine="flow" aria-pressed="false">
+              <span>Google Flow</span>
+              <span class="engine-count" id="countFlow">0</span>
+            </button>
+            <button type="button" class="ai-engine-btn" id="btnEngineKling" data-engine="kling" aria-pressed="true">
+              <span>KlingAI</span>
+              <span class="engine-count" id="countKling">0</span>
+            </button>
           </div>
-          <div class="topbar-right">
-            <span id="updatedBadge" class="save-indicator">Consulta pública</span>
-          </div>
-        </header>
+        </div>
 
-        <section class="content">
-          <div class="card guide-top-bar">
-            <p id="guideSectionDesc" style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.5;"></p>
-            <div class="guide-toolbar-row">
-              <div class="search-wrap" style="max-width:280px;flex:1;">
-                <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        <button type="button" class="cmd-trigger" id="btnOpenCmd" title="Buscar no guia (Ctrl+K)">
+          <span class="cmd-trigger-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Buscar no guia</span>
+          </span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <div class="studio-bar-right">
+          <span class="save-state">
+            <span class="dot dot-info"></span>
+            <span>Somente leitura</span>
+          </span>
+        </div>
+      </header>
+
+      <section class="view-scroll" id="viewGuide">
+        <div class="canvas-wrap">
+          <div class="guide-toolbar-band">
+            <div class="guide-top-row">
+              <p id="guideSectionDesc" style="margin:0;font-size:15.5px;color:var(--muted);line-height:1.5;flex:1;"></p>
+            </div>
+            <div class="toolbar-flex">
+              <div class="search-wrap" style="max-width:300px;flex:1;">
+                <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input type="text" id="guideCardFilter" class="search-input" placeholder="Filtrar cartões nesta seção..." autocomplete="off" />
+                <input type="text" id="guideCardFilter" class="search-input" placeholder="Buscar cartão nesta seção..." autocomplete="off" aria-label="Buscar cartão nesta seção" />
               </div>
               <div class="filter-pills" id="guideTagPills"></div>
             </div>
           </div>
 
-          <div id="guideCardsContainer" class="guide-grid"></div>
-        </section>
-      </div>
+          <div class="guide-grid" id="guideCardsContainer"></div>
+
+          <footer class="studio-foot">
+            <span>Guia Roteirista Kling — versão pública somente leitura. Tipografia Figtree licenciada sob SIL OFL 1.1.</span>
+          </footer>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -82,46 +167,63 @@
   <div class="guide-modal-backdrop" id="guideCardModalBackdrop" aria-hidden="true">
     <div class="guide-detail-modal" role="dialog" aria-modal="true" aria-labelledby="gcTitleText">
       <div class="gc-header">
-        <div class="chips">
-          <button class="btn btn-xs" id="gcPrev" type="button">← Anterior</button>
-          <span class="badge" id="gcCounter">1 / 1</span>
-          <button class="btn btn-xs" id="gcNext" type="button">Próximo →</button>
+        <div class="action-group">
+          <button type="button" class="btn btn-xs" id="gcPrev" title="Cartão anterior">Anterior</button>
+          <span class="meta-inline" id="gcCounter">1 / 1</span>
+          <button type="button" class="btn btn-xs" id="gcNext" title="Próximo cartão">Próximo</button>
         </div>
-        <div class="chips">
-          <button class="btn btn-xs" id="gcNotebookToggle" type="button" title="Alternar entre Modo Escuro e Modo Caderno">Modo Caderno</button>
-          <button class="btn btn-xs btn-accent-ghost" id="gcCopy" type="button">Copiar texto</button>
-          <button class="btn btn-xs" id="gcClose" type="button">Fechar</button>
+        <div class="action-group">
+          <button type="button" class="btn btn-xs" id="gcNotebookToggle" title="Alternar visualização Modo Caderno">Modo Caderno</button>
+          <button type="button" class="ts-button ts-button-xs" id="gcCopy">Copiar texto</button>
+          <button type="button" class="btn btn-xs" id="gcClose">Fechar</button>
         </div>
       </div>
+
       <div class="gc-body">
         <div class="gc-title-row">
-          <h3 id="gcTitleText" style="margin:0;font-size:20px;font-weight:700;flex:1;"></h3>
-          <span id="gcTagBadge" class="guide-tile-tag"></span>
+          <h3 id="gcTitleText" class="ts-title" style="margin:0;font-size:22px;flex:1;min-width:200px;"></h3>
+          <span id="gcEngineBadge" class="meta-inline" hidden></span>
+          <span id="gcTagBadge" class="guide-tag-input" style="width:auto;padding:5px 14px;display:inline-flex;align-items:center;"></span>
         </div>
+
         <div id="gcMedia" class="guide-card-media" hidden></div>
-        <div id="gcContentText" class="gc-rich-editor" style="white-space:pre-wrap;min-height:180px;"></div>
+
+        <div class="field field-last">
+          <label>Informação e explicação</label>
+          <div id="gcContentText" class="gc-rich-editor" style="white-space:pre-wrap;min-height:180px;"></div>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Global Search Palette (Ctrl+K, Read-Only) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-box" role="dialog" aria-modal="true" aria-label="Buscar no guia">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="cmdInput" placeholder="Buscar estilos, câmeras, golpes, aprendizados..." autocomplete="off" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
     </div>
   </div>
 
   <!-- Fullscreen Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lightbox-topbar">
-      <div class="chips">
-        <span class="badge" id="lbCategory">Imagem</span>
+      <div class="action-group">
+        <span class="meta-inline" id="lbCategory" style="color:#f3f4f6;">Imagem</span>
         <span class="lb-counter" id="lbCounter">1 / 1</span>
       </div>
-      <div class="chips">
-        <button class="btn btn-sm" id="lbClose" type="button">Fechar (Esc)</button>
+      <div class="action-group">
+        <button type="button" class="btn btn-sm" id="lbClose">Fechar</button>
       </div>
     </div>
-    <button class="lb-nav lb-prev" id="lbPrev" type="button" title="Anterior">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-    </button>
-    <img id="lightboxImg" alt="Visualização" />
-    <button class="lb-nav lb-next" id="lbNext" type="button" title="Próximo">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-    </button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" title="Anterior" aria-label="Imagem anterior">‹</button>
+    <img id="lightboxImg" alt="Visualização ampliada" />
+    <button type="button" class="lb-nav lb-next" id="lbNext" title="Próxima" aria-label="Próxima imagem">›</button>
     <div class="lightbox-caption" id="lbCaption"></div>
   </div>
 
@@ -132,10 +234,17 @@
     (function () {
       'use strict';
 
+      const ANIME_SECTION_TITLE = 'Estilos de Anime';
+      const DEFAULT_FLOW_DESC = 'Estilos visuais, prompts e imagens de referência exclusivos para gerações no Google Flow.';
       const data = window.GUIA_PUBLICO || { updatedAt: '', sections: [] };
       const sections = (data.sections || []).slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
       let activeSecId = sections[0]?.id || null;
       let activeCardId = null;
+      let activeAnimeEngine = 'kling';
+      try {
+        if (localStorage.getItem('kling_pub_engine') === 'flow') activeAnimeEngine = 'flow';
+      } catch (_) {}
       let secSearch = '';
       let cardSearch = '';
       let tagFilter = 'Todos';
@@ -143,12 +252,17 @@
       let lbList = [];
       let lbIdx = 0;
 
-      if (data.updatedAt) {
-        document.getElementById('updatedBadge').textContent = 'Atualizado: ' + data.updatedAt;
-      }
-
+      const isPhone = () => window.matchMedia('(max-width: 810px)').matches;
+      const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isAnimeSec = (s) => Boolean(s && (s.title || '').trim().toLowerCase() === ANIME_SECTION_TITLE.toLowerCase());
+      const getCardEngine = (c) => (c && c.engine === 'flow' ? 'flow' : 'kling');
+      const getEngineLabel = (e) => (e === 'flow' ? 'Google Flow' : 'KlingAI');
       const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const escAttr = (s) => esc(s).replace(/"/g, '&quot;');
+
+      if (data.updatedAt) {
+        document.getElementById('updatedBadge').textContent = 'Atualizado em ' + data.updatedAt;
+      }
 
       let toastTimer = null;
       function toast(msg) {
@@ -156,7 +270,7 @@
         t.textContent = msg;
         t.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
       }
 
       async function copyText(text) {
@@ -178,20 +292,50 @@
         return ok;
       }
 
-      function getSec() { return sections.find((s) => s.id === activeSecId) || null; }
+      function setRailCurrent(id, on) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (on) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
+      }
 
-      function getFilteredCards(sec) {
+      const getSec = () => sections.find((s) => s.id === activeSecId) || null;
+      const getSectionCardsPool = (sec) => {
+        const all = sec?.cards || [];
+        if (!isAnimeSec(sec)) return all;
+        return all.filter((c) => getCardEngine(c) === activeAnimeEngine);
+      };
+      const getFilteredCards = (sec) => {
         const q = cardSearch.trim().toLowerCase();
-        return (sec?.cards || []).filter((c) => {
+        return getSectionCardsPool(sec).filter((c) => {
           const okTag = tagFilter === 'Todos' || (c.tag || '').trim() === tagFilter;
           const okQ = !q || `${c.title} ${c.tag} ${c.content}`.toLowerCase().includes(q);
           return okTag && okQ;
         });
-      }
+      };
 
       function clearCarousels() {
         carouselTimers.forEach((id) => clearInterval(id));
         carouselTimers = [];
+      }
+
+      function updateEngineUI(sec) {
+        const isAnime = isAnimeSec(sec);
+        const sw = document.getElementById('animeEngineSwitch');
+        const bar = document.getElementById('studioBar');
+        sw.hidden = !isAnime;
+        bar.classList.toggle('has-engine-switch', isAnime);
+        if (!isAnime) return;
+
+        const all = sec.cards || [];
+        document.getElementById('countFlow').textContent = all.filter((c) => getCardEngine(c) === 'flow').length;
+        document.getElementById('countKling').textContent = all.filter((c) => getCardEngine(c) === 'kling').length;
+        const bFlow = document.getElementById('btnEngineFlow');
+        const bKling = document.getElementById('btnEngineKling');
+        bFlow.classList.toggle('active', activeAnimeEngine === 'flow');
+        bFlow.setAttribute('aria-pressed', String(activeAnimeEngine === 'flow'));
+        bKling.classList.toggle('active', activeAnimeEngine === 'kling');
+        bKling.setAttribute('aria-pressed', String(activeAnimeEngine === 'kling'));
       }
 
       function renderSidebar() {
@@ -202,23 +346,41 @@
           const txt = (s.cards || []).map((c) => `${c.title} ${c.tag} ${c.content}`).join(' ');
           return `${s.title} ${s.description} ${txt}`.toLowerCase().includes(q);
         });
-        document.getElementById('guideSectionCount').textContent = filtered.length;
+        document.getElementById('guideSectionCount').textContent = `${filtered.length} seç${filtered.length === 1 ? 'ão' : 'ões'}`;
         list.innerHTML = '';
+
+        const galSec = sections.find((s) => (s.title || '').trim().toLowerCase() === 'galeria');
+        const isGal = galSec && activeSecId === galSec.id;
+        setRailCurrent('navGuide', !isGal);
+        setRailCurrent('navGallery', Boolean(isGal));
+        document.getElementById('studioCrumb').textContent = isGal ? 'Galeria' : 'Guia';
+
+        if (!filtered.length) {
+          list.innerHTML = '<div class="empty" style="padding:18px;">Nenhuma seção encontrada.</div>';
+          return;
+        }
         filtered.forEach((s) => {
-          const el = document.createElement('div');
-          el.className = 'guide-section-item' + (s.id === activeSecId ? ' active' : '');
+          const el = document.createElement('button');
+          el.type = 'button';
+          el.className = 'ctx-item';
+          el.setAttribute('role', 'listitem');
+          if (s.id === activeSecId) el.setAttribute('aria-current', 'page');
           const n = (s.cards || []).length;
           el.innerHTML = `
-            <div class="guide-sec-icon">${esc((s.title || 'G').slice(0, 1).toUpperCase())}</div>
-            <div class="proj-info">
-              <div class="proj-title">${esc(s.title)}</div>
-              <div class="proj-meta">${n} cart${n === 1 ? 'ão' : 'ões'}</div>
+            <div class="ctx-thumb">${esc((s.title || 'G').slice(0, 1).toUpperCase())}</div>
+            <div class="ctx-info">
+              <div class="ctx-title">${esc(s.title)}</div>
+              <div class="ctx-meta">${n} cart${n === 1 ? 'ão' : 'ões'}</div>
             </div>`;
           el.onclick = () => {
             activeSecId = s.id;
             tagFilter = 'Todos';
             cardSearch = '';
             document.getElementById('guideCardFilter').value = '';
+            if (isPhone()) {
+              document.getElementById('contextPanel').classList.remove('mobile-open');
+              document.getElementById('btnToggleDrawer').setAttribute('aria-expanded', 'false');
+            }
             closeCardModal();
             renderSidebar();
             renderSection();
@@ -227,35 +389,36 @@
         });
       }
 
-      function renderTags(sec) {
-        const wrap = document.getElementById('guideTagPills');
-        wrap.innerHTML = '';
-        const cards = sec.cards || [];
-        const tags = ['Todos', ...Array.from(new Set(cards.map((c) => (c.tag || '').trim()).filter(Boolean)))];
+      function renderCards(sec) {
+        clearCarousels();
+        updateEngineUI(sec);
+        const pillsWrap = document.getElementById('guideTagPills');
+        pillsWrap.innerHTML = '';
+        const isAnime = isAnimeSec(sec);
+        const pool = getSectionCardsPool(sec);
+        const tags = ['Todos', ...Array.from(new Set(pool.map((c) => (c.tag || '').trim()).filter(Boolean)))];
         if (!tags.includes(tagFilter)) tagFilter = 'Todos';
         tags.forEach((tag) => {
-          const count = tag === 'Todos' ? cards.length : cards.filter((c) => (c.tag || '').trim() === tag).length;
+          const count = tag === 'Todos' ? pool.length : pool.filter((c) => (c.tag || '').trim() === tag).length;
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'pill' + (tagFilter === tag ? ' active' : '');
           b.innerHTML = `<span>${esc(tag)}</span><span class="pill-num">${count}</span>`;
           b.onclick = () => { tagFilter = tag; renderCards(sec); };
-          wrap.appendChild(b);
+          pillsWrap.appendChild(b);
         });
-      }
 
-      function renderCards(sec) {
-        clearCarousels();
-        renderTags(sec);
         const grid = document.getElementById('guideCardsContainer');
         grid.innerHTML = '';
         const filtered = getFilteredCards(sec);
         if (!filtered.length) {
-          grid.innerHTML = '<div class="empty" style="grid-column:1/-1;">Nenhum cartão encontrado.</div>';
+          const msg = isAnime
+            ? `Nenhum estilo publicado em ${getEngineLabel(activeAnimeEngine)} no momento.`
+            : 'Nenhum cartão encontrado nesta seção.';
+          grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">${esc(msg)}</div>`;
           return;
         }
         filtered.forEach((c) => {
-          const realIdx = sec.cards.findIndex((x) => x.id === c.id);
           const imgs = Array.isArray(c.images) ? c.images : [];
           const multi = imgs.length > 1;
           const cover = imgs.length
@@ -264,29 +427,19 @@
                    ${imgs.map((im) => `<div class="guide-carousel-slide"><img src="${escAttr(im.dataUrl)}" alt="${escAttr(im.caption || c.title)}" loading="lazy" /></div>`).join('')}
                  </div>
                  ${multi ? `
-                   <button type="button" class="guide-carousel-btn guide-carousel-prev" data-cprev="${c.id}" aria-label="Anterior">‹</button>
-                   <button type="button" class="guide-carousel-btn guide-carousel-next" data-cnext="${c.id}" aria-label="Próxima">›</button>
+                   <button type="button" class="guide-carousel-btn guide-carousel-prev" data-cprev="${c.id}" aria-label="Imagem anterior">‹</button>
+                   <button type="button" class="guide-carousel-btn guide-carousel-next" data-cnext="${c.id}" aria-label="Próxima imagem">›</button>
                    <span class="guide-tile-multi" data-ccount="${c.id}">1 / ${imgs.length}</span>` : ''}
                </div>` : '';
-          const excerpt = (c.content || '').replace(/\s+/g, ' ').trim();
           const tile = document.createElement('button');
           tile.type = 'button';
           tile.className = 'guide-tile';
-          tile.innerHTML = `${cover}
-            <div class="guide-tile-body">
-              <div class="guide-tile-top">
-                <span class="guide-tile-tag">${esc(c.tag || 'Geral')}</span>
-                <span class="guide-tile-idx">#${realIdx + 1}</span>
-              </div>
-              <h3 class="guide-tile-title">${esc(c.title)}</h3>
-              <p class="guide-tile-excerpt">${esc(excerpt)}</p>
-            </div>`;
+          tile.innerHTML = `${cover}<div class="guide-tile-body"><span class="guide-tile-cat">${esc(c.tag || 'Geral')}</span><h3 class="guide-tile-title">${esc(c.title)}</h3><p class="guide-tile-excerpt">${esc((c.content || '').replace(/\s+/g, ' ').trim())}</p></div>`;
           tile.onclick = () => openCardModal(c.id);
           grid.appendChild(tile);
 
           if (multi) {
-            let idx = 0;
-            let paused = false;
+            let idx = 0, paused = false;
             const track = tile.querySelector(`[data-track="${c.id}"]`);
             const badge = tile.querySelector(`[data-ccount="${c.id}"]`);
             const goTo = (n) => {
@@ -298,13 +451,16 @@
             tile.querySelector(`[data-cnext="${c.id}"]`).onclick = (e) => { e.stopPropagation(); goTo(idx + 1); };
             tile.addEventListener('mouseenter', () => { paused = true; });
             tile.addEventListener('mouseleave', () => { paused = false; });
-            const tid = setInterval(() => {
-              if (paused) return;
-              if (document.getElementById('guideCardModalBackdrop').classList.contains('open')) return;
-              if (document.getElementById('lightbox').classList.contains('open')) return;
-              goTo(idx + 1);
-            }, 5000);
-            carouselTimers.push(tid);
+            tile.addEventListener('focusin', () => { paused = true; });
+            tile.addEventListener('focusout', () => { paused = false; });
+            if (!prefersReducedMotion()) {
+              carouselTimers.push(setInterval(() => {
+                if (paused) return;
+                if (document.getElementById('guideCardModalBackdrop').classList.contains('open')) return;
+                if (document.getElementById('lightbox').classList.contains('open')) return;
+                goTo(idx + 1);
+              }, 5000));
+            }
           }
         });
       }
@@ -313,7 +469,10 @@
         const sec = getSec();
         if (!sec) return;
         document.getElementById('sectionHeading').textContent = sec.title || 'Guia';
-        document.getElementById('guideSectionDesc').textContent = sec.description || '';
+        const isAnime = isAnimeSec(sec);
+        document.getElementById('guideSectionDesc').textContent = isAnime && activeAnimeEngine === 'flow'
+          ? (sec.descriptionFlow || DEFAULT_FLOW_DESC)
+          : (sec.description || '');
         renderCards(sec);
       }
 
@@ -322,29 +481,39 @@
         renderCardModal();
         document.getElementById('guideCardModalBackdrop').classList.add('open');
       }
-
       function closeCardModal() {
         activeCardId = null;
         document.getElementById('guideCardModalBackdrop').classList.remove('open');
       }
-
       function renderCardModal() {
         const sec = getSec();
         if (!sec || !activeCardId) return;
         const card = sec.cards.find((c) => c.id === activeCardId);
         if (!card) return closeCardModal();
         const filtered = getFilteredCards(sec);
-        const list = filtered.some((c) => c.id === card.id) ? filtered : sec.cards;
+        const list = filtered.some((c) => c.id === card.id) ? filtered : getSectionCardsPool(sec);
         const pos = list.findIndex((c) => c.id === card.id);
         document.getElementById('gcCounter').textContent = `${pos + 1} / ${list.length}`;
+        document.getElementById('gcPrev').disabled = list.length <= 1;
+        document.getElementById('gcNext').disabled = list.length <= 1;
         document.getElementById('gcTitleText').textContent = card.title || '';
         document.getElementById('gcTagBadge').textContent = card.tag || 'Geral';
+
+        const engBadge = document.getElementById('gcEngineBadge');
+        if (isAnimeSec(sec)) {
+          engBadge.hidden = false;
+          engBadge.textContent = getEngineLabel(getCardEngine(card));
+        } else {
+          engBadge.hidden = true;
+        }
+
         const contentEl = document.getElementById('gcContentText');
         if (card.contentHtml && card.contentHtml.trim()) {
           contentEl.innerHTML = card.contentHtml;
         } else {
           contentEl.textContent = card.content || '';
         }
+
         const media = document.getElementById('gcMedia');
         media.innerHTML = '';
         if (card.images && card.images.length) {
@@ -370,19 +539,67 @@
         const sec = getSec();
         if (!sec || !activeCardId) return;
         const filtered = getFilteredCards(sec);
-        const list = filtered.some((c) => c.id === activeCardId) ? filtered : sec.cards;
+        const list = filtered.some((c) => c.id === activeCardId) ? filtered : getSectionCardsPool(sec);
         if (list.length <= 1) return;
         const i = list.findIndex((c) => c.id === activeCardId);
         activeCardId = list[(i + delta + list.length) % list.length].id;
         renderCardModal();
       }
 
-      function openLb(list, idx) {
-        lbList = list;
-        lbIdx = idx;
-        updateLb();
-        document.getElementById('lightbox').classList.add('open');
+      function openCmdPalette() {
+        document.getElementById('cmdBackdrop').classList.add('open');
+        const inp = document.getElementById('cmdInput');
+        inp.value = '';
+        renderCmdResults('');
+        setTimeout(() => inp.focus(), 20);
       }
+      function closeCmdPalette() { document.getElementById('cmdBackdrop').classList.remove('open'); }
+      function renderCmdResults(query) {
+        const q = query.trim().toLowerCase();
+        const results = [];
+        sections.forEach((sec) => {
+          const isAnime = isAnimeSec(sec);
+          (sec.cards || []).forEach((c) => {
+            if (!q || `${c.title} ${c.tag} ${c.content} ${sec.title}`.toLowerCase().includes(q)) {
+              const eng = isAnime ? ` · ${getEngineLabel(getCardEngine(c))}` : '';
+              results.push({
+                type: sec.title,
+                title: c.title,
+                sub: `${c.tag || 'Guia'}${eng}`,
+                run: () => {
+                  activeSecId = sec.id;
+                  if (isAnime) {
+                    activeAnimeEngine = getCardEngine(c);
+                    try { localStorage.setItem('kling_pub_engine', activeAnimeEngine); } catch (_) {}
+                  }
+                  tagFilter = 'Todos';
+                  cardSearch = '';
+                  document.getElementById('guideCardFilter').value = '';
+                  renderSidebar();
+                  renderSection();
+                  openCardModal(c.id);
+                }
+              });
+            }
+          });
+        });
+        const wrap = document.getElementById('cmdResults');
+        wrap.innerHTML = '';
+        if (!results.length) {
+          wrap.innerHTML = '<div class="empty" style="padding:20px;">Nenhum resultado encontrado.</div>';
+          return;
+        }
+        results.slice(0, 14).forEach((r) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cmd-item';
+          btn.innerHTML = `<div><strong>${esc(r.title)}</strong><span>${esc(r.sub)}</span></div><span class="meta-inline">${esc(r.type)}</span>`;
+          btn.onclick = () => { closeCmdPalette(); r.run(); };
+          wrap.appendChild(btn);
+        });
+      }
+
+      function openLb(list, idx) { lbList = list; lbIdx = idx; updateLb(); document.getElementById('lightbox').classList.add('open'); }
       function updateLb() {
         const im = lbList[lbIdx];
         if (!im) return;
@@ -395,18 +612,18 @@
       function stepLb(d) { if (!lbList.length) return; lbIdx = (lbIdx + d + lbList.length) % lbList.length; updateLb(); }
 
       // Light / Dark Mode
-      const themeBtn = document.getElementById('btnThemeToggle');
       const applyTheme = (isLight) => {
         document.documentElement.classList.toggle('theme-light', isLight);
-        if (themeBtn) themeBtn.textContent = isLight ? '🌙 Modo Escuro' : '☀ Modo Claro';
+        document.getElementById('themeIconSun').toggleAttribute('hidden', isLight);
+        document.getElementById('themeIconMoon').toggleAttribute('hidden', !isLight);
         try { localStorage.setItem('kling_pub_theme', isLight ? 'light' : 'dark'); } catch (_) {}
       };
       let savedLight = false;
       try { savedLight = localStorage.getItem('kling_pub_theme') === 'light'; } catch (_) {}
       applyTheme(savedLight);
-      themeBtn.onclick = () => applyTheme(!document.documentElement.classList.contains('theme-light'));
+      document.getElementById('btnThemeToggle').onclick = () => applyTheme(!document.documentElement.classList.contains('theme-light'));
 
-      // Notebook mode inside card modal (read-only)
+      // Read-only Modo Caderno
       const nbBtn = document.getElementById('gcNotebookToggle');
       const gcBox = document.getElementById('gcContentText');
       const applyNb = (on) => {
@@ -420,27 +637,79 @@
       applyNb(savedNb);
       nbBtn.onclick = () => applyNb(!gcBox.classList.contains('notebook-mode'));
 
+      // Engine switcher
+      const switchEngine = (eng) => {
+        activeAnimeEngine = eng === 'flow' ? 'flow' : 'kling';
+        tagFilter = 'Todos';
+        cardSearch = '';
+        document.getElementById('guideCardFilter').value = '';
+        try { localStorage.setItem('kling_pub_engine', activeAnimeEngine); } catch (_) {}
+        closeCardModal();
+        renderSection();
+      };
+      document.getElementById('btnEngineFlow').onclick = () => switchEngine('flow');
+      document.getElementById('btnEngineKling').onclick = () => switchEngine('kling');
+
+      // Rail shortcuts
+      const openGuide = () => {
+        const first = sections.find((s) => (s.title || '').trim().toLowerCase() !== 'galeria') || sections[0];
+        if (first) activeSecId = first.id;
+        tagFilter = 'Todos';
+        closeCardModal();
+        renderSidebar();
+        renderSection();
+      };
+      document.getElementById('railLogo').onclick = openGuide;
+      document.getElementById('navGuide').onclick = openGuide;
+      document.getElementById('navGallery').onclick = () => {
+        const gal = sections.find((s) => (s.title || '').trim().toLowerCase() === 'galeria');
+        if (gal) { activeSecId = gal.id; tagFilter = 'Todos'; closeCardModal(); renderSidebar(); renderSection(); }
+      };
+
+      document.getElementById('btnToggleDrawer').onclick = () => {
+        const panel = document.getElementById('contextPanel');
+        const btn = document.getElementById('btnToggleDrawer');
+        if (isPhone()) {
+          panel.hidden = false;
+          panel.classList.remove('collapsed');
+          const opened = panel.classList.toggle('mobile-open');
+          btn.setAttribute('aria-expanded', String(opened));
+        } else {
+          panel.hidden = false;
+          const collapsed = panel.classList.toggle('collapsed');
+          btn.setAttribute('aria-expanded', String(!collapsed));
+        }
+      };
+
       document.getElementById('guideSearchInput').oninput = (e) => { secSearch = e.target.value; renderSidebar(); };
       document.getElementById('guideCardFilter').oninput = (e) => { cardSearch = e.target.value; const s = getSec(); if (s) renderCards(s); };
+      document.getElementById('btnOpenCmd').onclick = openCmdPalette;
+      document.getElementById('railCmdBtn').onclick = openCmdPalette;
+      document.getElementById('cmdBackdrop').onclick = (e) => { if (e.target.id === 'cmdBackdrop') closeCmdPalette(); };
+      document.getElementById('cmdInput').oninput = (e) => renderCmdResults(e.target.value);
+
       document.getElementById('gcClose').onclick = closeCardModal;
       document.getElementById('gcPrev').onclick = () => stepCard(-1);
       document.getElementById('gcNext').onclick = () => stepCard(1);
       document.getElementById('gcCopy').onclick = async () => {
         const ok = await copyText(document.getElementById('gcContentText').innerText || '');
-        if (ok) toast('Texto copiado!');
+        if (ok) toast('Texto copiado.');
       };
       document.getElementById('guideCardModalBackdrop').onclick = (e) => { if (e.target.id === 'guideCardModalBackdrop') closeCardModal(); };
       document.getElementById('lbClose').onclick = closeLb;
       document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); stepLb(-1); };
       document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); stepLb(1); };
       document.getElementById('lightbox').onclick = (e) => { if (e.target.id === 'lightbox') closeLb(); };
+
       document.addEventListener('keydown', (e) => {
-        if (document.getElementById('lightbox').classList.contains('open')) {
-          if (e.key === 'Escape') closeLb();
-          else if (e.key === 'ArrowLeft') stepLb(-1);
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdPalette(); return; }
+        if (e.key === 'Escape') {
+          if (document.getElementById('lightbox').classList.contains('open')) closeLb();
+          else if (document.getElementById('cmdBackdrop').classList.contains('open')) closeCmdPalette();
+          else closeCardModal();
+        } else if (document.getElementById('lightbox').classList.contains('open')) {
+          if (e.key === 'ArrowLeft') stepLb(-1);
           else if (e.key === 'ArrowRight') stepLb(1);
-        } else if (e.key === 'Escape') {
-          closeCardModal();
         }
       });
 
